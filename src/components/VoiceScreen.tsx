@@ -301,7 +301,7 @@ export function VoiceScreen({
             className="hairline-box px-4 py-2 font-mono-state text-[11px] text-[#E8E0D2] hover:border-[#D2542A] inline-flex items-center gap-2.5"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#D2542A]" />
-            HOLD TO SPEAK
+            TAP TO SPEAK
           </button>
         )}
 

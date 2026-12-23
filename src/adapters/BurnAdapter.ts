@@ -146,23 +146,20 @@ export class PaperlabBurnAdapter implements BurnAdapter {
       const imgData = wCtx.getImageData(0, 0, w, h);
       const data = imgData.data;
 
-      // Burn origin: bottom-right corner (1.0, 1.0)
-      // Max distance from bottom-right to top-left is sqrt(2) ~ 1.414
-      const frontRadius = this.progress * 1.58;
-      const charBand = 0.065;
-      const emberBand = 0.022;
+      // Upward-progressing organic branching burn front from lower-right lighter contact
+      const frontY = 1.08 - this.progress * 1.25;
+      const charBand = 0.07;
+      const emberBand = 0.024;
 
       for (let py = 0; py < h; py += 2) {
         const ny = py / h;
         for (let px = 0; px < w; px += 2) {
           const nx = px / w;
-          const dx = 1.0 - nx;
-          const dy = 1.0 - ny;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const n = fbm(nx * 5.5 + this.time * 0.12, ny * 5.5) * 0.18;
-          const effectiveDist = dist - n;
+          const lateralBias = Math.abs(nx - 0.72) * 0.14;
+          const n = fbm(nx * 6.0 + this.time * 0.14, ny * 6.0) * 0.22;
+          const effectiveDist = frontY + lateralBias - n;
 
-          if (effectiveDist < frontRadius - charBand) {
+          if (ny > effectiveDist + charBand) {
             // Consumed into void/ash: clear 2x2 block
             for (let oy = 0; oy < 2 && py + oy < h; oy++) {
               for (let ox = 0; ox < 2 && px + ox < w; ox++) {
@@ -170,9 +167,9 @@ export class PaperlabBurnAdapter implements BurnAdapter {
                 data[idx + 3] = 0;
               }
             }
-          } else if (effectiveDist < frontRadius) {
-            const t = (frontRadius - effectiveDist) / charBand; // 0 (paper) -> 1 (charred)
-            const isEmberEdge = effectiveDist > frontRadius - charBand && effectiveDist < frontRadius - charBand + emberBand;
+          } else if (ny > effectiveDist) {
+            const t = (ny - effectiveDist) / charBand; // 0 (paper) -> 1 (charred)
+            const isEmberEdge = ny > effectiveDist && ny < effectiveDist + emberBand;
 
             if (isEmberEdge && Math.random() < 0.015) {
               spawnCandidates.push({ x: px, y: py });

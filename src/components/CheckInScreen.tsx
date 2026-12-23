@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 interface CheckInScreenProps {
   onNext: () => void;
 }
@@ -9,8 +11,17 @@ const OPTIONS = [
 ] as const;
 
 export function CheckInScreen({ onNext }: CheckInScreenProps) {
+  const [selected, setSelected] = useState<string | null>(null);
+
+  const handleSelect = (label: string) => {
+    setSelected(label);
+    window.setTimeout(() => {
+      onNext();
+    }, 320);
+  };
+
   return (
-    <div className="relative flex min-h-dvh w-full flex-col justify-between px-6 py-8 md:px-12">
+    <div className="relative flex min-h-dvh w-full flex-col justify-between px-6 py-8">
       <header className="flex items-center justify-end">
         <button
           type="button"
@@ -21,26 +32,32 @@ export function CheckInScreen({ onNext }: CheckInScreenProps) {
         </button>
       </header>
 
-      <main className="my-auto mx-auto w-full max-w-md flex flex-col items-center text-center space-y-7">
-        {/* Small decorative mark near top */}
+      <main className="my-auto mx-auto w-full flex flex-col items-center text-center space-y-7">
         <div className="h-3 w-3 rounded-full border border-[#D2542A]/80" aria-hidden="true" />
 
-        <h2 className="font-editorial text-3xl md:text-4xl text-[#E9E2D7]">
+        <h2 className="font-editorial text-3xl text-[#E9E2D7]">
           How are you feeling now?
         </h2>
 
         <div className="w-full space-y-3 text-left">
-          {OPTIONS.map((label) => (
-            <button
-              key={label}
-              type="button"
-              onClick={onNext}
-              className="w-full hairline-box bg-[#08090D]/60 px-4 py-3.5 text-sm text-[#E9E2D7] hover:border-[#D2542A] flex items-center gap-3 transition-colors"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D2542A]" />
-              {label}
-            </button>
-          ))}
+          {OPTIONS.map((label) => {
+            const isSelected = selected === label;
+            return (
+              <button
+                key={label}
+                type="button"
+                onClick={() => handleSelect(label)}
+                className={`w-full hairline-box px-4 py-3.5 text-sm text-[#E9E2D7] flex items-center gap-3 transition-colors ${
+                  isSelected
+                    ? 'border-[#D2542A] bg-[#D2542A]/15'
+                    : 'bg-[#08090D]/60 hover:border-[#D2542A]'
+                }`}
+              >
+                <span className={`h-2 w-2 rounded-full ${isSelected ? 'bg-[#E3B23C]' : 'bg-[#D2542A]'}`} />
+                {label}
+              </button>
+            );
+          })}
         </div>
       </main>
 

@@ -14,7 +14,7 @@ export function RantWordmark({ className = 'h-8 w-auto text-[#E8E0D2]' }: RantWo
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-label="Rant"
+      aria-label="Spill"
       role="img"
     >
       <text
@@ -28,7 +28,7 @@ export function RantWordmark({ className = 'h-8 w-auto text-[#E8E0D2]' }: RantWo
           letterSpacing: '-0.02em',
         }}
       >
-        Rant
+        Spill
       </text>
       <path
         d="M12 41 C34 37, 66 34, 96 32"
