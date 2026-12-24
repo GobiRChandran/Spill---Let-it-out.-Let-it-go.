@@ -216,22 +216,45 @@ export function LetterScreen({
                 className="pointer-events-none fixed inset-x-0 top-1/4 h-28 bg-gradient-to-b from-transparent via-[#101725]/65 to-transparent blur-xl z-20"
               />
             )}
-            {/* Transparent PNG Glowing Sky Lantern (Upload -> Transform -> Float) */}
-            <div className="relative flex flex-col items-center justify-center">
-              <img
-                src="/assets/lantern/sky-lantern.png"
-                alt="Glowing sky lantern"
-                className="h-60 sm:h-64 w-auto object-contain select-none"
-              />
-              {imageUrl && (state === 'opening' || state === 'receiving' || state === 'sealing') && (
+            {/* Stage 1: Handmade Envelope (opening -> receiving -> sealing) */}
+            {(state === 'opening' || state === 'receiving' || state === 'sealing') && (
+              <div className="relative flex flex-col items-center justify-center">
+                {imageUrl && state !== 'sealing' && (
+                  <img
+                    src={imageUrl}
+                    alt="Uploaded handwritten letter"
+                    className="w-40 h-28 object-cover shadow-md transition-transform duration-700 z-10"
+                    style={{
+                      transform: state === 'receiving' ? 'translateY(28px) scale(0.82)' : 'translateY(-16px)',
+                    }}
+                  />
+                )}
                 <img
-                  src={imageUrl}
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-14 w-24 h-24 object-cover opacity-35 mix-blend-soft-light rounded-sm transition-opacity duration-700"
+                  src="/assets/envelope/envelope-handmade.jpg"
+                  alt="Handmade envelope"
+                  className="w-56 h-auto object-contain shadow-xl"
                 />
-              )}
-            </div>
+              </div>
+            )}
+
+            {/* Stage 2: Transparent PNG Glowing Sky Lantern carrying the sealed envelope (attaching -> lifting -> floating) */}
+            {(state === 'attaching' || state === 'lifting' || state === 'floating') && (
+              <div className="relative flex flex-col items-center justify-center">
+                <img
+                  src="/assets/lantern/sky-lantern.png"
+                  alt="Glowing sky lantern"
+                  className="h-60 sm:h-64 w-auto object-contain select-none"
+                />
+                {imageUrl && (
+                  <img
+                    src={imageUrl}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-16 w-20 h-16 object-cover opacity-55 rounded-sm"
+                  />
+                )}
+              </div>
+            )}
           </div>
         )}
       </main>

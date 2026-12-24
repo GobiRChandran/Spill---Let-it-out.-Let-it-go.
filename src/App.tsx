@@ -9,11 +9,13 @@ import { ClosingScreen } from './components/ClosingScreen';
 import { DevScrubPanel } from './components/DevScrubPanel';
 import { StoryboardPreview } from './components/StoryboardPreview';
 import { HighFidelityPreview } from './components/HighFidelityPreview';
+import { LayeredObjectsPreview } from './components/LayeredObjectsPreview';
 import { audioManager } from './audio/audioManager';
 
 export function App() {
-  const [screen, setScreen] = useState<AppScreen | 'storyboard' | 'preview'>(() => {
+  const [screen, setScreen] = useState<AppScreen | 'storyboard' | 'preview' | 'layers'>(() => {
     if (typeof window === 'undefined') return 'welcome';
+    if (window.location.search.includes('layers')) return 'layers';
     if (window.location.search.includes('preview')) return 'preview';
     if (window.location.search.includes('storyboard')) return 'storyboard';
     return 'welcome';
@@ -112,6 +114,10 @@ export function App() {
 
       {screen === 'preview' && (
         <HighFidelityPreview onExit={handleRestart} />
+      )}
+
+      {screen === 'layers' && (
+        <LayeredObjectsPreview onBack={handleRestart} />
       )}
 
       <DevScrubPanel
