@@ -205,10 +205,10 @@ export function HighFidelityPreview({ onExit }: HighFidelityPreviewProps) {
             )}
 
             {/* Physical Envelope */}
-            <div className="relative w-64 h-40 hairline-box bg-[#1A1815] shadow-[16px_22px_44px_rgba(0,0,0,0.8)] flex items-center justify-center">
+            <div className="relative w-64 h-40 hairline-box bg-[#1A1815] flex items-center justify-center">
               {(paperOut || paperIn) && (
                 <div
-                  className="absolute w-48 h-32 bg-[#E8E0D2] p-3 text-[#1B1815] shadow-md transition-transform duration-700"
+                  className="absolute w-48 h-32 bg-[#E8E0D2] p-3 text-[#1B1815] transition-transform duration-700"
                   style={{
                     transform: paperOut ? 'translateY(-44px)' : 'translateY(8px) scale(0.92)',
                   }}
@@ -230,7 +230,7 @@ export function HighFidelityPreview({ onExit }: HighFidelityPreviewProps) {
 
               {/* Ember Wax Seal */}
               {sealed && (
-                <div className="z-10 h-7 w-7 rounded-full bg-[#D2542A] border border-[#E3B23C]/40 shadow-[0_4px_12px_rgba(210,84,42,0.45)] flex items-center justify-center">
+                <div className="z-10 h-7 w-7 rounded-full bg-[#D2542A] border border-[#E3B23C]/40 flex items-center justify-center">
                   <div className="h-3.5 w-3.5 rounded-full border border-[#0B0B0A]/25" />
                 </div>
               )}
@@ -255,7 +255,7 @@ export function HighFidelityPreview({ onExit }: HighFidelityPreviewProps) {
 
       {/* Discreet Dev-Only Preview Control Panel */}
       {controlsOpen && (
-        <aside className="fixed bottom-16 right-4 z-50 w-72 hairline-box bg-[#0B0B0A]/95 p-3.5 space-y-3 text-xs shadow-2xl">
+        <aside className="fixed bottom-16 right-4 z-50 w-72 hairline-box bg-[#0B0B0A]/95 p-3.5 space-y-3 text-xs">
           <div className="flex gap-2">
             {(['speak', 'upload'] as const).map((m) => (
               <button

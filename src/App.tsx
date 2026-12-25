@@ -6,7 +6,6 @@ import { VoiceScreen } from './components/VoiceScreen';
 import { LetterScreen } from './components/LetterScreen';
 import { CheckInScreen } from './components/CheckInScreen';
 import { ClosingScreen } from './components/ClosingScreen';
-import { DevScrubPanel } from './components/DevScrubPanel';
 import { StoryboardPreview } from './components/StoryboardPreview';
 import { HighFidelityPreview } from './components/HighFidelityPreview';
 import { LayeredObjectsPreview } from './components/LayeredObjectsPreview';
@@ -20,9 +19,9 @@ export function App() {
     if (window.location.search.includes('storyboard')) return 'storyboard';
     return 'welcome';
   });
-  const [activeState, setActiveState] = useState<string>('welcome');
+  const [, setActiveState] = useState<string>('welcome');
   const [devBurnProgress, setDevBurnProgress] = useState<number | null>(null);
-  const [devWind, setDevWind] = useState(0.15);
+  const [devWind] = useState(0.15);
   const [devInflation, setDevInflation] = useState(0);
 
   // Privacy hard rule: clear memory & stop audio on pagehide
@@ -59,12 +58,21 @@ export function App() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 h-full w-full object-cover object-top scale-[1.03] transition-transform duration-[12000ms] ease-out"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-[16%] h-24 bg-[#101725]/25 blur-3xl animate-cloud-slow"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-[28%] h-28 bg-[#101725]/20 blur-3xl animate-cloud-mid"
+      />
       <div className="relative mx-auto min-h-dvh w-full max-w-[430px] flex flex-col">
 
       {screen === 'welcome' && (
         <WelcomeScreen
           onSelect={(next) => {
             audioManager.unlock();
+            audioManager.startAmbience();
             setScreen(next);
             setActiveState(next);
           }}
@@ -119,16 +127,6 @@ export function App() {
       {screen === 'layers' && (
         <LayeredObjectsPreview onBack={handleRestart} />
       )}
-
-      <DevScrubPanel
-        burnProgress={devBurnProgress ?? 0}
-        onBurnProgressChange={(v) => setDevBurnProgress(v)}
-        wind={devWind}
-        onWindChange={setDevWind}
-        inflation={devInflation}
-        onInflationChange={setDevInflation}
-        activeState={activeState}
-      />
       </div>
     </div>
   );

@@ -183,11 +183,11 @@ export function PhysicalEnvelope({ stage, className = '' }: PhysicalEnvelopeProp
         </div>
       )}
 
-      <div className="relative w-56 h-36 hairline-box bg-[#1A1815] shadow-[12px_18px_36px_rgba(0,0,0,0.75)] flex items-center justify-center">
+      <div className="relative w-56 h-36 hairline-box bg-[#1A1815] flex items-center justify-center">
         {/* Emerging / returning handwritten paper */}
         {(showPaperOut || stage === 'paper-in') && (
           <div
-            className="absolute w-44 h-28 bg-[#E8E0D2] p-3 text-[#1B1815] shadow-md transition-transform duration-500"
+            className="absolute w-44 h-28 bg-[#E8E0D2] p-3 text-[#1B1815] transition-transform duration-500"
             style={{
               transform:
                 stage === 'paper-out' || stage === 'uploaded'
@@ -214,7 +214,7 @@ export function PhysicalEnvelope({ stage, className = '' }: PhysicalEnvelopeProp
 
         {/* Terracotta / Ember Wax Seal */}
         {isSealed && (
-          <div className="z-10 h-7 w-7 rounded-full bg-[#D2542A] border border-[#E3B23C]/35 shadow-[0_4px_12px_rgba(210,84,42,0.45)] flex items-center justify-center">
+          <div className="z-10 h-7 w-7 rounded-full bg-[#D2542A] border border-[#E3B23C]/35 flex items-center justify-center">
             <div className="h-3.5 w-3.5 rounded-full border border-[#0B0B0A]/25" />
           </div>
         )}

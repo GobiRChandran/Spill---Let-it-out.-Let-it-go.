@@ -156,7 +156,7 @@ export function LayeredObjectsPreview({ onBack }: { onBack: () => void }) {
                 className="h-52 w-auto object-contain"
               />
               {/* Sealed envelope visibly inside the translucent lantern */}
-              <div className="absolute bottom-14 w-16 h-11 bg-[#E9E2D7]/90 border border-[#A7AAA6] flex items-center justify-center shadow">
+              <div className="absolute bottom-14 w-16 h-11 bg-[#E9E2D7]/90 border border-[#A7AAA6] flex items-center justify-center">
                 <div className="h-3 w-3 rounded-full bg-[#D2542A]" />
               </div>
             </div>

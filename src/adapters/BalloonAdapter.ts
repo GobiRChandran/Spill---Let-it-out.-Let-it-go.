@@ -35,9 +35,9 @@ export function computeBalloonTransform(state: BalloonRenderState) {
       ? Math.sin(time * 0.9) * 18 * floatProgress + wind * 48 * floatProgress
       : Math.sin(time * 0.6) * 3 * inflation;
 
-  // Shrink with distance & fade by 6-8s
+  // Shrink with distance & fade only in final 15% of flight
   const distanceScale = baseScale * (1 - floatProgress * 0.58);
-  const opacity = floatProgress > 0.65 ? Math.max(0, 1 - (floatProgress - 0.65) / 0.35) : 1;
+  const opacity = floatProgress > 0.85 ? Math.max(0, 1 - (floatProgress - 0.85) / 0.15) : 1;
 
   return {
     scale: distanceScale,

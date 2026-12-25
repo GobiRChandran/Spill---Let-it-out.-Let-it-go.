@@ -25,6 +25,15 @@ export function WriteScreen({
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const parchmentImgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    const img = new Image();
+    img.src = '/assets/letter/parchment-cotton.jpg';
+    img.onload = () => {
+      parchmentImgRef.current = img;
+    };
+  }, []);
   const adapterRef = useRef<PaperlabBurnAdapter | null>(null);
   const rafRef = useRef<number | null>(null);
   const stateRef = useRef<BurningLetterState>(state);
@@ -52,13 +61,28 @@ export function WriteScreen({
     const ctx = off.getContext('2d');
     if (!ctx) return off;
 
-    // Heavy cotton paper #E8E0D2 with subtle raking light from upper-left
-    const grad = ctx.createLinearGradient(0, 0, width, height);
-    grad.addColorStop(0, '#EFE8DC');
-    grad.addColorStop(0.45, '#E8E0D2');
-    grad.addColorStop(1, '#DCD3C3');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, width, height);
+    if (parchmentImgRef.current) {
+      const img = parchmentImgRef.current;
+      // Match the 150% center-crop used in composing so both states share the exact same borderless paper
+      ctx.drawImage(
+        img,
+        img.width * 0.165,
+        img.height * 0.165,
+        img.width * 0.67,
+        img.height * 0.67,
+        0,
+        0,
+        width,
+        height
+      );
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, '#EFE8DC');
+      grad.addColorStop(0.45, '#E8E0D2');
+      grad.addColorStop(1, '#DCD3C3');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+    }
 
     // Subtle cotton fibre rules
     ctx.strokeStyle = 'rgba(140, 133, 120, 0.14)';
@@ -222,7 +246,10 @@ export function WriteScreen({
         progress = 0.90 + t * 0.10;
         audioManager.setCrackleIntensity(0.2 * (1 - t));
       } else if (elapsed < igniteMs + burnMs + collapseMs + ashMs) {
-        if (stateRef.current !== 'ash') setState('ash');
+        if (stateRef.current !== 'ash') {
+          setState('ash');
+          audioManager.playAshDrift();
+        }
         progress = 1;
         audioManager.setCrackleIntensity(0);
       } else {
@@ -277,43 +304,47 @@ export function WriteScreen({
     state === 'empty';
 
   return (
-    <div className="relative flex h-full w-full flex-col justify-between px-6 py-8 md:px-12">
+    <div className="relative flex min-h-dvh w-full flex-col justify-between px-6 py-8">
       {/* Top bar */}
       <header className="flex items-center justify-between">
         <button
           type="button"
           onClick={onBack}
           disabled={isLocked}
-          className="font-mono-state text-[11px] text-[#8C8578] hover:text-[#E8E0D2] disabled:opacity-30 transition-colors"
+          className="hairline-box px-3 py-1.5 font-mono-state text-[10px] text-[#BFC6D0] hover:text-[#E8E0D2] disabled:opacity-30 transition-colors"
         >
-          ← BACK
+          ← Back
         </button>
-        <span className="font-mono-state text-[10px] text-[#8C8578]">
-          {state}
-        </span>
+        <span className="font-mono-state text-[10px] text-[#8C8578]" />
       </header>
 
-      {/* Center: Heavy cotton paper under raking light */}
-      <main className="my-auto flex w-full flex-col items-center justify-center py-6">
+      {/* Center: Proportionate cotton paper */}
+      <main className="my-auto flex w-full flex-col items-center justify-center py-4 gap-3">
+        <h2 className="font-editorial text-2xl text-[#E9E2D7]">Write</h2>
         <div
-          className="relative w-full max-w-xl aspect-[4/5] max-h-[62vh] transition-opacity duration-[1500ms]"
+          className="relative w-full max-w-xs aspect-[4/5] max-h-[48dvh] transition-opacity duration-[1500ms]"
           style={{
             opacity: reducedMotion && isLocked ? 0 : 1,
-            boxShadow: isLocked ? 'none' : '18px 24px 48px rgba(0, 0, 0, 0.72)',
+            boxShadow: 'none',
           }}
         >
           {!isLocked ? (
             <div
-              className="h-full w-full p-6 sm:p-8 bg-[#E8E0D2]"
+              className="h-full w-full p-6 sm:p-8 bg-[#E8E0D2] bg-center"
+              style={{
+                backgroundImage: 'url("/assets/letter/parchment-cotton.jpg")',
+                backgroundSize: '150% 150%',
+              }}
             >
               <textarea
                 id="rant-letter-input"
                 name="rant-letter"
+                maxLength={750}
                 value={text}
                 onChange={(e) => handleTextChange(e.target.value)}
                 placeholder="Write what you need to let go..."
                 aria-label="Your letter"
-                className="font-letter h-full w-full resize-none bg-transparent text-[18px] leading-[30px] text-[#1B1815] placeholder:text-[#8C8578]/70 focus:outline-none"
+                className="font-letter h-full w-full resize-none bg-transparent text-[18px] leading-[30px] text-[#1B1815] selection:text-[#1B1815] placeholder:text-[#8C8578]/70 focus:outline-none"
                 style={{
                   backgroundImage:
                     'repeating-linear-gradient(to bottom, transparent, transparent 29px, rgba(140, 133, 120, 0.16) 29px, rgba(140, 133, 120, 0.16) 30px)',
@@ -327,13 +358,20 @@ export function WriteScreen({
                 className="h-full w-full block"
                 aria-label="Burning letter"
               />
-              {state === 'igniting' && (
-                <img
-                  src="/assets/fire/vintage-lighter.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-24 right-4 h-24 w-auto object-contain opacity-95 transition-opacity duration-300"
-                />
+              {(state === 'igniting' || state === 'burning') && (
+                <div className="pointer-events-none absolute -bottom-20 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                  {/* Only the flame flickers; the lighter body stays still */}
+                  <div
+                    aria-hidden="true"
+                    className="-mb-3 h-5 w-3 rounded-full bg-[#E3B23C] opacity-90 blur-[1px] animate-lighter-flicker"
+                  />
+                  <img
+                    src="/assets/fire/vintage-lighter.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="h-24 w-auto object-contain opacity-95"
+                  />
+                </div>
               )}
             </div>
           )}
@@ -341,12 +379,12 @@ export function WriteScreen({
       </main>
 
       {/* Bottom control rail */}
-      <footer className="hairline-t pt-5 pb-2 bg-gradient-to-t from-[#0B0B0A] via-[#0B0B0A]/90 to-transparent flex items-center justify-between">
-        <span className="font-mono-state text-[10px] text-[#8C8578]">
-          {isLocked
-            ? `BURNING · ${Math.round(burnProgress * 100)}%`
-            : 'PRIVATE. NOTHING IS STORED.'}
-        </span>
+      <footer className="hairline-t pt-5 pb-2 flex items-center justify-center">
+        {isLocked && (
+          <span className="font-mono-state text-[10px] text-[#8C8578]">
+            {Math.round(burnProgress * 100)}%
+          </span>
+        )}
         {!isLocked && (
           <button
             type="button"

@@ -21,6 +21,6 @@ export const RANT_ASSETS = {
   },
   upload: {
     lantern: '/assets/lantern/sky-lantern.png',
-    envelope: '/assets/envelope/envelope-handmade.jpg',
+    envelope: '/assets/envelope/envelope-handmade.png',
   },
 } as const;

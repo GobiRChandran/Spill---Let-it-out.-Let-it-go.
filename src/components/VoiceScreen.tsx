@@ -122,6 +122,7 @@ export function VoiceScreen({
     loudnessRef.current?.stop();
     audioManager.setMicLive(false);
     audioManager.playStringSlip();
+    audioManager.playAirLift();
     setState('stopped');
 
     if (reducedMotion) {
@@ -182,24 +183,24 @@ export function VoiceScreen({
   const isFloatingOrEmpty = state === 'floating' || state === 'empty';
 
   return (
-    <div className="relative flex h-full w-full flex-col justify-between px-6 py-8 md:px-12">
+    <div className="relative flex min-h-dvh w-full flex-col justify-between px-6 py-8">
       {/* Top bar */}
       <header className="flex items-center justify-between">
         <button
           type="button"
           onClick={onBack}
           disabled={state === 'detaching' || state === 'floating'}
-          className="font-mono-state text-[11px] text-[#8C8578] hover:text-[#E8E0D2] disabled:opacity-30 transition-colors"
+          className="hairline-box px-3 py-1.5 font-mono-state text-[10px] text-[#BFC6D0] hover:text-[#E8E0D2] disabled:opacity-30 transition-colors"
         >
-          ← BACK
+          ← Back
         </button>
         <span className="font-mono-state text-[10px] text-[#8C8578]">
-          {formatTimecode(elapsedMs)} · {state}
+          {formatTimecode(elapsedMs)}
         </span>
       </header>
 
-      {/* Center: Powder-finished bone-white latex balloon */}
-      <main className="my-auto flex w-full flex-col items-center justify-center">
+      {/* Center: Cylinder + Balloon */}
+      <main className="my-auto flex w-full flex-col items-center justify-center gap-4">
         {state === 'empty' ? (
           <div className="text-center space-y-6">
             <p className="font-editorial text-2xl text-[#8C8578]">
@@ -234,14 +235,15 @@ export function VoiceScreen({
               <path
                 d={
                   isFloatingOrEmpty || state === 'detaching'
-                    ? 'M96 118 Q135 210, 155 248'
-                    : `M96 118 C145 ${175 - effectiveInflation * 20}, 215 ${225 - effectiveInflation * 15}, ${276 + transform.translateX * 0.25} ${168 - effectiveInflation * 24}`
+                    ? 'M128 166 Q150 218, 168 246'
+                    : `M128 166 C160 228, 235 228, ${276 + transform.translateX * 0.25} ${168 - effectiveInflation * 24}`
                 }
                 stroke="#A7AAA6"
                 strokeWidth="2.4"
                 strokeOpacity={isFloatingOrEmpty ? 0.45 : 0.85}
+                strokeDasharray={state === 'listening' ? '6 6' : undefined}
                 strokeLinecap="round"
-                className="transition-all duration-500 ease-out"
+                className={`transition-all duration-500 ease-out ${state === 'listening' ? 'animate-gas-flow' : ''}`}
               />
             </svg>
 
@@ -262,7 +264,7 @@ export function VoiceScreen({
               className="relative mb-16 flex flex-col items-center transition-opacity duration-[1500ms]"
               style={{
                 opacity: reducedMotion && isFloatingOrEmpty ? 0 : transform.opacity,
-                transform: `translate3d(${transform.translateX}px, ${transform.translateY}px, 0) rotate(${transform.rotateDeg}deg) scale(${0.45 + effectiveInflation * 0.65})`,
+                transform: `translate3d(${transform.translateX}px, ${transform.translateY}px, 0) rotate(${transform.rotateDeg + (effectiveInflation < 0.15 ? 8 : 0)}deg) scale(${0.58 + effectiveInflation * 0.87}) scaleX(${effectiveInflation < 0.15 ? 0.65 : 1})`,
                 transformOrigin: 'bottom center',
               }}
             >
@@ -283,16 +285,7 @@ export function VoiceScreen({
       </main>
 
       {/* Bottom control rail */}
-      <footer className="hairline-t pt-5 pb-2 bg-gradient-to-t from-[#0B0B0A] via-[#0B0B0A]/90 to-transparent flex items-center justify-between">
-        <span className="font-mono-state text-[10px] text-[#8C8578]">
-          {state === 'idle'
-            ? 'LIVE LOUDNESS ONLY. NOTHING IS RECORDED.'
-            : state === 'listening'
-            ? 'LISTENING...'
-            : state === 'paused'
-            ? 'PAUSED'
-            : 'PRIVATE. NOTHING IS STORED.'}
-        </span>
+      <footer className="hairline-t pt-5 pb-2 flex items-center justify-center">
 
         {state === 'idle' && (
           <button
