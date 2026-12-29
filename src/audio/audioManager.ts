@@ -21,6 +21,8 @@ class AudioManager {
   private crackleIntensity = 0;
   private ambienceSource: AudioBufferSourceNode | null = null;
   private ambienceGain: GainNode | null = null;
+  private gasFlowSource: AudioBufferSourceNode | null = null;
+  private gasFlowGain: GainNode | null = null;
 
   public unlock(): void {
     if (typeof window === 'undefined') return;
@@ -371,6 +373,14 @@ class AudioManager {
     this.ambienceGain = gain;
   }
 
+  /** Gently swell existing ambient airflow during ascent without creating duplicate nodes */
+  public setFlightWind(intensity: number): void {
+    if (!this.ctx || !this.ambienceGain) return;
+    const clamped = Math.max(0, Math.min(1, intensity));
+    const target = 0.03 + clamped * 0.04;
+    this.ambienceGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.25);
+  }
+
   public stopAmbience(): void {
     if (this.ambienceSource) {
       try {
@@ -387,8 +397,70 @@ class AudioManager {
     }
   }
 
+  /** Continuous airy gas-flow sound whose gain follows live microphone RMS (0..1) */
+  public setGasFlowIntensity(intensity: number): void {
+    const clamped = Math.max(0, Math.min(1, intensity));
+    if (clamped <= 0.01) {
+      if (this.ctx && this.gasFlowGain) {
+        this.gasFlowGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.09);
+      }
+      return;
+    }
+
+    const bus = this.getBus('voice');
+    if (!this.ctx || !bus) return;
+
+    if (!this.gasFlowSource) {
+      const len = this.ctx.sampleRate * 2;
+      const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const src = this.ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1150;
+      bp.Q.value = 0.9;
+
+      const gain = this.ctx.createGain();
+      gain.gain.value = 0.0001;
+
+      src.connect(bp);
+      bp.connect(gain);
+      gain.connect(bus);
+      src.start();
+      this.gasFlowSource = src;
+      this.gasFlowGain = gain;
+    }
+
+    if (this.gasFlowGain) {
+      this.gasFlowGain.gain.setTargetAtTime(0.045 * clamped, this.ctx.currentTime, 0.06);
+    }
+  }
+
+  public stopGasFlow(): void {
+    if (this.gasFlowSource) {
+      try {
+        this.gasFlowSource.stop();
+        this.gasFlowSource.disconnect();
+      } catch {
+        // ignore if already stopped
+      }
+      this.gasFlowSource = null;
+    }
+    if (this.gasFlowGain) {
+      this.gasFlowGain.disconnect();
+      this.gasFlowGain = null;
+    }
+  }
+
   public stopAll(): void {
     this.setCrackleIntensity(0);
+    this.stopGasFlow();
     this.stopAmbience();
   }
 }

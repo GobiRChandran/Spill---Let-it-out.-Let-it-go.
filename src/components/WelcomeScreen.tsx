@@ -7,7 +7,7 @@ interface WelcomeScreenProps {
 
 export function WelcomeScreen({ onSelect }: WelcomeScreenProps) {
   return (
-    <div className="relative flex min-h-dvh w-full flex-col justify-between px-5 py-5">
+    <div className="screen-shell relative flex min-h-dvh w-full flex-col justify-between">
       {/* Top: Spill wordmark */}
       <header className="flex items-center justify-between">
         <RantWordmark className="h-8 w-auto text-[#E9E2D7]" />
@@ -15,17 +15,17 @@ export function WelcomeScreen({ onSelect }: WelcomeScreenProps) {
 
       {/* Center: Editorial headline, primary Speak CTA, secondary actions */}
       <main className="my-auto mx-auto flex w-full flex-col items-center text-center py-2">
-        <h1 className="font-editorial text-[clamp(2rem,7vw,2.75rem)] leading-[1.06] tracking-tight text-[#E9E2D7] max-w-xs">
+        <h1 className="heading-hero max-w-xs">
           Some things don&apos;t need an answer.
         </h1>
 
         {/* Primary Speak CTA */}
-        <div className="mt-6 flex flex-col items-center gap-2.5">
+        <div className="mt-7 flex flex-col items-center gap-3">
           <button
             type="button"
             onClick={() => onSelect('speak')}
             aria-label="Tap to start speaking"
-            className="relative flex h-20 w-20 items-center justify-center rounded-full border border-[#D2542A]/80 bg-[#101725]/85 hover:border-[#D2542A] transition-colors"
+            className="relative flex h-20 w-20 items-center justify-center rounded-full border border-[#D2542A]/85 bg-[#101725]/85 hover:border-[#D2542A] active:scale-[0.97] active:bg-[#D2542A]/15 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D2542A] focus-visible:outline-offset-4 transition-all duration-150"
           >
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E9E2D7" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <rect x="9" y="2" width="6" height="12" rx="3" />
@@ -38,27 +38,36 @@ export function WelcomeScreen({ onSelect }: WelcomeScreenProps) {
           </span>
         </div>
 
-        {/* OR divider + Secondary Write & Upload actions grouped under primary CTA */}
-        <div className="mt-7 w-full space-y-3">
+        {/* OR divider + Secondary Upload & Write actions grouped under primary CTA */}
+        <div className="mt-8 w-full space-y-3.5">
           <div className="flex items-center gap-3 px-2">
             <div className="h-px flex-1 bg-[#A7AAA6]/20" />
-            <span className="font-mono-state text-[9px] text-[#8C8578]">OR</span>
+            <span className="font-mono-state text-[10px] text-[#8C8578]">OR</span>
             <div className="h-px flex-1 bg-[#A7AAA6]/20" />
           </div>
           <div className="flex items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => onSelect('upload')}
-              className="flex-1 hairline-box bg-[#08090D]/60 px-3 py-2.5 font-mono-state text-[10px] text-[#E9E2D7] hover:border-[#D2542A] transition-colors"
+              className="btn-secondary flex-1 gap-2 whitespace-nowrap"
             >
-              Upload a letter
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2.5" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+              <span>Upload a letter</span>
             </button>
             <button
               type="button"
               onClick={() => onSelect('write')}
-              className="flex-1 hairline-box bg-[#08090D]/60 px-3 py-2.5 font-mono-state text-[10px] text-[#E9E2D7] hover:border-[#D2542A] transition-colors"
+              className="btn-secondary flex-1 gap-2 whitespace-nowrap"
             >
-              Write it out
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+              <span>Write it out</span>
             </button>
           </div>
         </div>

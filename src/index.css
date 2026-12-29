@@ -82,6 +82,98 @@
 
 .hairline-box {
   border: 1px solid rgba(167, 170, 166, 0.24);
+  border-radius: 4px;
+}
+
+/* Shared mobile screen shell: 24px horizontal padding + safe-area vertical insets */
+.screen-shell {
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.heading-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 7vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: #E9E2D7;
+}
+
+.heading-screen {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #E9E2D7;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out, transform 120ms ease-out;
+}
+
+.btn-primary {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 11px;
+  color: #E9E2D7;
+  background-color: rgba(11, 11, 10, 0.55);
+  border: 1px solid rgba(167, 170, 166, 0.28);
+}
+
+.btn-secondary {
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 11px;
+  color: #E9E2D7;
+  background-color: rgba(11, 11, 10, 0.52);
+  border: 1px solid rgba(167, 170, 166, 0.24);
+}
+
+.btn-nav {
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 10px;
+  color: #BFC6D0;
+  background-color: rgba(11, 11, 10, 0.35);
+  border: 1px solid rgba(167, 170, 166, 0.24);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled),
+.btn-nav:hover:not(:disabled) {
+  border-color: rgba(210, 84, 42, 0.85);
+  color: #E9E2D7;
+}
+
+.btn-primary:active:not(:disabled),
+.btn-secondary:active:not(:disabled),
+.btn-nav:active:not(:disabled) {
+  background-color: rgba(210, 84, 42, 0.14);
+  transform: scale(0.985);
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-nav:focus-visible {
+  outline: 1px solid #D2542A;
+  outline-offset: 2px;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-nav:disabled {
+  opacity: 0.35;
 }
 
 /* Cleanly drop out near-black backgrounds on generated JPG assets */
@@ -137,6 +229,192 @@
   animation: cloud-drift-slow 14s ease-in-out infinite;
 }
 
+@keyframes sky-breathe {
+  0%, 100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-0.6%, -0.8%, 0);
+  }
+}
+
+.animate-sky-breathe {
+  animation: sky-breathe 36s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes mist-drift-left {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(12%, 2px, 0);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0);
+    opacity: 0.24;
+  }
+}
+
+@keyframes mist-drift-right {
+  0% {
+    transform: translate3d(10%, 0, 0);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(-10%, -3px, 0);
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate3d(10%, 0, 0);
+    opacity: 0.22;
+  }
+}
+
+.animate-mist-slow {
+  animation: mist-drift-left 34s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-mist-mid {
+  animation: mist-drift-right 24s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-mist-valley {
+  animation: mist-drift-left 28s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes moon-glow-pulse {
+  0%, 100% {
+    opacity: 0.16;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+.animate-moon-glow {
+  animation: moon-glow-pulse 9s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-star {
+  animation: star-twinkle 4.5s ease-in-out infinite;
+}
+
+/* Flight-reactive subtle vertical sky parallax (GPU transform only, no per-frame React renders) */
+.sky-parallax {
+  transition: transform 7000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sky-parallax-far {
+  transform: translate3d(0, 0, 0);
+}
+
+.is-flying .sky-parallax-far {
+  transform: translate3d(0, 18px, 0);
+}
+
+.sky-parallax-mid {
+  transform: translate3d(0, 0, 0);
+}
+
+.is-flying .sky-parallax-mid {
+  transform: translate3d(0, 40px, 0);
+}
+
+.sky-parallax-near {
+  transform: translate3d(0, 0, 0);
+}
+
+.is-flying .sky-parallax-near {
+  transform: translate3d(0, 68px, 0);
+}
+
+/* Soft translucent passing foreground cloud wisps during flight */
+.cloud-wisp-fg {
+  opacity: 0.42;
+  transition: opacity 1400ms ease-out;
+}
+
+.is-flying .cloud-wisp-fg {
+  opacity: 0.78;
+}
+
+/* Seamless horizontal cloud marquee loops (no jumps, visibly continuous) */
+@keyframes cloud-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes cloud-marquee-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-cloud-far {
+  animation: cloud-marquee-ltr 44s linear infinite;
+  will-change: transform;
+}
+
+.animate-cloud-mid-loop {
+  animation: cloud-marquee-rtl 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-cloud-fg-loop {
+  animation: cloud-marquee-ltr 18s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sky-breathe,
+  .animate-mist-slow,
+  .animate-mist-mid,
+  .animate-mist-valley,
+  .animate-moon-glow,
+  .animate-star,
+  .animate-cloud-slow,
+  .animate-cloud-mid,
+  .animate-cloud-fg,
+  .animate-cloud-far,
+  .animate-cloud-mid-loop,
+  .animate-cloud-fg-loop,
+  .animate-lantern-flame,
+  .animate-lighter-flicker {
+    animation: none !important;
+  }
+  .sky-parallax,
+  .sky-parallax-far,
+  .sky-parallax-mid,
+  .sky-parallax-near {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
 @keyframes lighter-flicker {
   0%, 100% {
     transform: translateX(-50%) scaleY(1) skewX(0deg);
@@ -158,5 +436,25 @@
 
 .animate-lighter-flicker {
   animation: lighter-flicker 0.28s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes lantern-flame {
+  0%, 100% {
+    transform: translateX(-50%) scaleY(1) skewX(0deg);
+    opacity: 0.96;
+  }
+  30% {
+    transform: translateX(-50%) scaleY(1.1) skewX(-2.5deg);
+    opacity: 1;
+  }
+  65% {
+    transform: translateX(-50%) scaleY(0.92) skewX(2deg);
+    opacity: 0.9;
+  }
+}
+
+.animate-lantern-flame {
+  animation: lantern-flame 0.42s ease-in-out infinite;
   transform-origin: bottom center;
 }

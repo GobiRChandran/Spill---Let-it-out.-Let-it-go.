@@ -49,21 +49,19 @@ export function CheckInScreen({ onNext }: CheckInScreenProps) {
   };
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col justify-between px-6 py-8">
+    <div className="screen-shell relative flex min-h-dvh w-full flex-col justify-between">
       <header className="flex items-center justify-end">
         <button
           type="button"
           onClick={onNext}
-          className="font-mono-state text-[11px] text-[#8C8578] hover:text-[#E9E2D7]"
+          className="btn-nav"
         >
           SKIP
         </button>
       </header>
 
       <main className="my-auto mx-auto w-full flex flex-col items-center text-center space-y-7">
-        <div className="h-3 w-3 rounded-full border border-[#D2542A]/80" aria-hidden="true" />
-
-        <h2 className="font-editorial text-3xl text-[#E9E2D7]">
+        <h2 className="heading-screen">
           How are you feeling now?
         </h2>
 
@@ -75,7 +73,7 @@ export function CheckInScreen({ onNext }: CheckInScreenProps) {
                 key={label}
                 type="button"
                 onClick={() => handleSelect(label)}
-                className={`w-full hairline-box px-4 py-3 text-sm text-[#E9E2D7] flex items-center justify-center gap-2.5 text-center transition-colors ${
+                className={`w-full min-h-[48px] hairline-box px-4 py-3 text-sm text-[#E9E2D7] flex items-center justify-center gap-2.5 text-center transition-colors ${
                   isSelected
                     ? 'border-[#D2542A] bg-[#D2542A]/15 text-[#E9E2D7]'
                     : 'bg-[#08090D]/60 text-[#E9E2D7] hover:border-[#D2542A]'
@@ -91,13 +89,13 @@ export function CheckInScreen({ onNext }: CheckInScreenProps) {
         </div>
       </main>
 
-      <footer className="pb-2 text-center">
+      <footer className="pb-1 text-center">
         <button
           type="button"
           onClick={onNext}
-          className="hairline-box px-5 py-2 font-mono-state text-[10px] text-[#BFC6D0] hover:border-[#D2542A]"
+          className="btn-primary"
         >
-          Start Again
+          Continue
         </button>
       </footer>
     </div>

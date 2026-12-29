@@ -12,6 +12,7 @@ export const RANT_ASSETS = {
   },
   speak: {
     balloon: '/assets/balloon/balloon-ember-translucent.png',
+    balloonDeflated: '/assets/balloon/balloon-deflated.png',
     cylinder: '/assets/helium-cylinder/cylinder-chrome-rig.png',
   },
   write: {
@@ -21,6 +22,8 @@ export const RANT_ASSETS = {
   },
   upload: {
     lantern: '/assets/lantern/sky-lantern.png',
+    lanternFolded: '/assets/lantern/lantern-folded.png',
     envelope: '/assets/envelope/envelope-handmade.png',
+    envelopeOrigamiEmpty: '/assets/envelope/envelope-origami-empty.png',
   },
 } as const;

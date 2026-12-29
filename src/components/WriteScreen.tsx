@@ -304,25 +304,25 @@ export function WriteScreen({
     state === 'empty';
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col justify-between px-6 py-8">
+    <div className="screen-shell relative flex min-h-dvh w-full flex-col justify-between">
       {/* Top bar */}
       <header className="flex items-center justify-between">
         <button
           type="button"
           onClick={onBack}
           disabled={isLocked}
-          className="hairline-box px-3 py-1.5 font-mono-state text-[10px] text-[#BFC6D0] hover:text-[#E8E0D2] disabled:opacity-30 transition-colors"
+          className="btn-nav"
         >
           ← Back
         </button>
         <span className="font-mono-state text-[10px] text-[#8C8578]" />
       </header>
 
-      {/* Center: Proportionate cotton paper */}
-      <main className="my-auto flex w-full flex-col items-center justify-center py-4 gap-3">
-        <h2 className="font-editorial text-2xl text-[#E9E2D7]">Write</h2>
+      {/* Center: Heading completely clear below the moon + Proportionate cotton paper */}
+      <main className="mt-auto mb-16 flex w-full flex-col items-center justify-end gap-3">
+        <h2 className="heading-screen">Write</h2>
         <div
-          className="relative w-full max-w-xs aspect-[4/5] max-h-[48dvh] transition-opacity duration-[1500ms]"
+          className="relative w-full max-w-xs aspect-[4/5] max-h-[42dvh] transition-opacity duration-[1500ms]"
           style={{
             opacity: reducedMotion && isLocked ? 0 : 1,
             boxShadow: 'none',
@@ -360,16 +360,11 @@ export function WriteScreen({
               />
               {(state === 'igniting' || state === 'burning') && (
                 <div className="pointer-events-none absolute -bottom-20 left-1/2 -translate-x-1/2 flex flex-col items-center">
-                  {/* Only the flame flickers; the lighter body stays still */}
-                  <div
-                    aria-hidden="true"
-                    className="-mb-3 h-5 w-3 rounded-full bg-[#E3B23C] opacity-90 blur-[1px] animate-lighter-flicker"
-                  />
                   <img
                     src="/assets/fire/vintage-lighter.png"
                     alt=""
                     aria-hidden="true"
-                    className="h-24 w-auto object-contain opacity-95"
+                    className="h-24 w-auto object-contain opacity-95 select-none"
                   />
                 </div>
               )}
@@ -379,9 +374,9 @@ export function WriteScreen({
       </main>
 
       {/* Bottom control rail */}
-      <footer className="hairline-t pt-5 pb-2 flex items-center justify-center">
+      <footer className="hairline-t pt-5 pb-1 flex items-center justify-center">
         {isLocked && (
-          <span className="font-mono-state text-[10px] text-[#8C8578]">
+          <span className="font-mono-state text-[11px] text-[#BFC6D0]">
             {Math.round(burnProgress * 100)}%
           </span>
         )}
@@ -390,10 +385,9 @@ export function WriteScreen({
             type="button"
             onClick={handleLetItGoClick}
             disabled={!text.trim()}
-            className="hairline-box px-4 py-2 font-mono-state text-[11px] text-[#E8E0D2] disabled:opacity-30 hover:border-[#D2542A] inline-flex items-center gap-2.5 transition-colors"
+            className="btn-primary"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#D2542A]" />
-            LET IT GO
+            Let it go
           </button>
         )}
       </footer>
